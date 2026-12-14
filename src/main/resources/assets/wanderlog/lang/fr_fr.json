@@ -1,0 +1,12 @@
+{
+	"book.title": "Wanderlog",
+	"book.empty": "Rien d'écrit pour l'instant. Pars explorer !",
+	"entry.biome": "Jour %1$d : premiers pas dans le biome %2$s.",
+	"entry.structure": "Jour %1$d : découverte de %2$s.",
+	"entry.advancement": "Jour %1$d : succès « %2$s ».",
+	"entry.boss": "Jour %1$d : victoire contre %2$s.",
+	"entry.death": "Jour %1$d : mort (%2$s) en %4$d, %5$d, %6$d dans %3$s.",
+	"entry.milestone": "Jour %1$d : %1$d jours de survie dans ce monde.",
+	"command.exported": "Journal exporté vers %1$s",
+	"command.no_journal": "Tiens d'abord un Wanderlog en main."
+}
