@@ -9,7 +9,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.stream.Collectors;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -30,7 +29,6 @@ public final class ExportCommand {
 			Commands.CommandSelection selection) {
 		dispatcher.register(Commands.literal("wanderlog")
 				.then(Commands.literal("export")
-						.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ALL))
 						.executes(ctx -> export(ctx.getSource()))));
 	}
 

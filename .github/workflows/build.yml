@@ -10,7 +10,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mc: ["26.4", "26.3", "26.2", "26.1.2"]
+        include:
+          - { mc: "26.4", variant: "new" }
+          - { mc: "26.3", variant: "old" }
+          - { mc: "26.2", variant: "old" }
+          - { mc: "26.1.2", variant: "old" }
     steps:
       - uses: actions/checkout@v4
 
@@ -32,7 +36,7 @@ jobs:
             | grep -o "<version>[^<]*+${MC}</version>" | sed 's/<[^>]*>//g' | sort -V | tail -1)
           if [ -z "$API" ]; then echo "No Fabric API found for $MC"; exit 1; fi
           echo "MC=$MC loader=$LOADER fabric-api=$API"
-          echo "GRADLE_ARGS=-Pminecraft_version=$MC -Pminecraft_dep=$MC -Ploader_version=$LOADER -Pfabric_api_version=$API" >> "$GITHUB_ENV"
+          echo "GRADLE_ARGS=-Pminecraft_version=$MC -Pminecraft_dep=$MC -Ploader_version=$LOADER -Pfabric_api_version=$API -Pcompat_variant=${{ matrix.variant }}" >> "$GITHUB_ENV"
 
       - name: Build and test
         run: gradle build $GRADLE_ARGS --stacktrace

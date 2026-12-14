@@ -5,7 +5,6 @@ import java.util.Set;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -79,7 +78,7 @@ public final class WanderlogEvents {
 		boolean changed = false;
 
 		if (config.enabled(Category.BIOME)) {
-			Holder<Biome> biome = level.getBiome(pos.getX(), pos.getY(), pos.getZ());
+			Holder<Biome> biome = Compat.biomeAt(level, pos);
 			String id = biome.unwrapKey().map(key -> key.identifier().toString()).orElse(null);
 			if (id != null && state.markSeen("biome:" + id)) {
 				add(state, config, Category.BIOME, day, "entry.biome", day, prettify(id));
@@ -105,7 +104,7 @@ public final class WanderlogEvents {
 			boolean firstScan = state.markSeen("init:advancements");
 			for (AdvancementHolder holder : server.getAdvancements().getAllAdvancements()) {
 				DisplayInfo display = holder.value().display().orElse(null);
-				if (display == null || display.type() == AdvancementType.TASK) {
+				if (display == null || Compat.isTask(display)) {
 					continue;
 				}
 				String key = "advancement:" + holder.id();
@@ -116,7 +115,7 @@ public final class WanderlogEvents {
 				changed = true;
 				// Advancements earned before the book existed are remembered silently, not written.
 				if (!firstScan) {
-					add(state, config, Category.ADVANCEMENT, day, "entry.advancement", day, display.title().getString());
+					add(state, config, Category.ADVANCEMENT, day, "entry.advancement", day, Compat.title(display).getString());
 				}
 			}
 			changed |= firstScan;
