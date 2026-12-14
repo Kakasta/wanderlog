@@ -33,7 +33,7 @@ public final class JournalScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (event.isLeftMouse() && view.click(event.x(), event.y())) {
+		if (event.button() == 0 && view.click(event.x(), event.y())) {
 			ClientCompat.pageTurn(this.minecraft);
 			return true;
 		}
@@ -51,7 +51,7 @@ public final class JournalScreen extends Screen {
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
-		int key = event.input();
+		int key = event.key();
 		int direction = key == KEY_LEFT || key == KEY_A ? -1 : key == KEY_RIGHT || key == KEY_D ? 1 : 0;
 		if (direction != 0 && view.turn(direction)) {
 			ClientCompat.pageTurn(this.minecraft);
