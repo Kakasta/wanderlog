@@ -12,7 +12,7 @@ jobs:
       matrix:
         include:
           - { mc: "26.4", variant: "new" }
-          - { mc: "26.3", variant: "old" }
+          - { mc: "26.3", variant: "mid" }
           - { mc: "26.2", variant: "old" }
           - { mc: "26.1.2", variant: "old" }
     steps:

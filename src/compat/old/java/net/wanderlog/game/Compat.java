@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.biome.Biome;
 
-/** Game API differences between Minecraft versions. This is the variant for 26.1 to 26.3. */
+/** Game API differences between Minecraft versions. This is the variant for 26.1 and 26.2. */
 final class Compat {
 	private Compat() {
 	}
