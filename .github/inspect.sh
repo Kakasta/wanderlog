@@ -59,6 +59,38 @@ filtered net.minecraft.core.Holder 'unwrapKey|value\(\)|is\('
 filtered net.minecraft.server.MinecraftServer 'getWorldPath|getServerDirectory|overworld|getPlayerList'
 filtered net.minecraft.world.level.storage.LevelResource 'public'
 
+
+echo "##### ROUND 2 #####" | tee -a "$OUT"
+for c in \
+  'net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents$AfterDeath' \
+  'net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents$EndTick' \
+  'net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback' \
+  net.minecraft.advancements.AdvancementHolder \
+  net.minecraft.advancements.Advancement \
+  net.minecraft.advancements.DisplayInfo \
+  net.minecraft.advancements.AdvancementProgress \
+  net.minecraft.world.level.biome.BiomeManager \
+  net.minecraft.world.level.LevelReader \
+  net.minecraft.world.level.storage.LevelData \
+  net.minecraft.world.level.storage.ServerLevelData \
+  net.minecraft.world.level.storage.WorldData \
+  net.minecraft.world.level.levelgen.structure.StructureStart \
+  net.minecraft.world.level.levelgen.structure.Structure \
+  net.minecraft.world.level.Level ; do
+  show "$c" | cut -c1-300
+done
+filtered net.minecraft.server.level.ServerPlayer 'ServerPlayer\.|serverLevel|level\(\)|getAdvancements|sendSystemMessage|displayClientMessage|getInventory|getGameProfile|getName|getScoreboardName|getPlainTextName'
+filtered net.minecraft.world.entity.Entity 'blockPosition|getType\(\)|getName\(\)|getDisplayName|level\(\)|getX\(\)|getBlockX'
+filtered net.minecraft.world.entity.EntityType 'ENDER_DRAGON|WITHER;|WARDEN|ELDER_GUARDIAN|getDescription|getDescriptionId'
+filtered net.minecraft.core.registries.BuiltInRegistries 'ENTITY_TYPE|ITEM;|BIOME|STRUCTURE'
+filtered net.minecraft.core.registries.Registries 'STRUCTURE;|BIOME;'
+filtered net.minecraft.resources.Identifier 'toString|getPath|getNamespace|withDefaultNamespace|parse|fromNamespaceAndPath'
+filtered net.minecraft.resources.ResourceKey 'identifier|location|registry'
+filtered net.minecraft.network.chat.Component 'getString|toFlatList'
+filtered net.minecraft.world.item.ItemStack 'getComponents|getOrDefault|get\\(|has\\(|isEmpty|copy\\('
+filtered net.minecraft.core.component.DataComponentGetter 'get|getOrDefault'
+filtered net.minecraft.server.network.ServerGamePacketListenerImpl 'ServerGamePacketListenerImpl\\('
+filtered net.minecraft.world.level.GameRules 'public'
 for c in \
   net.minecraft.server.PlayerAdvancements \
   net.minecraft.world.item.component.WrittenBookContent \
