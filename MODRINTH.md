@@ -5,7 +5,7 @@
 - **Name:** Wanderlog
 - **Slug:** wanderlog
 - **Summary (max 256 characters):** A craftable journal that writes the story of your world: biomes, structures, bosses and deaths, in a vanilla book. Server-side only, no client install needed.
-- **Categories:** Adventure, Utility, Decoration is not needed. Pick Adventure and Utility.
+- **Categories:** Adventure, Utility
 - **Environment:** Client: optional. Server: required.
 - **License:** MIT
 - **Links:** Source and issues: https://github.com/kakasta/wanderlog
