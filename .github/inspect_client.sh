@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Round 2: the GUI extractor, render pipelines, input and screen-opening API of every Minecraft version.
+# Round 3: the GUI pipeline constants of 26.4 (GuiPipeline) and the exact blit/text signatures of every version.
 set -uo pipefail
 JARS=$(find "$HOME/.gradle" -name '*.jar' -size +1k 2>/dev/null | grep -v -- '-sources' | sort -u)
 CP=$(echo "$JARS" | tr '\n' ':')
@@ -9,25 +9,24 @@ for j in $JARS; do
 done
 echo "client jar: $MC_JAR"
 
-echo "=== where is RenderPipelines / RenderPipeline ? ==="
-for j in $JARS; do
-  unzip -l "$j" 2>/dev/null | awk '{print $4}' | grep -E '/(RenderPipelines|RenderPipeline)\.class$' | sed "s|^|$(basename "$j"): |"
-done | sort -u
+echo "=== classes named *GuiPipeline* / *GuiPipelines* ==="
+unzip -l "$MC_JAR" | awk '{print $4}' | grep -E 'GuiPipeline' | sed 's|\.class$||; s|/|.|g'
 
-p() { echo "=== javap $1 ($3) ==="; javap -cp "$CP" "$2" "$1" 2>&1 | grep -E "$3" | cut -c1-250; }
+for c in net.minecraft.client.gui.GuiPipeline net.minecraft.client.gui.GuiPipelines; do
+  echo "=== javap $c ==="
+  javap -cp "$CP" -public "$c" 2>&1 | cut -c1-250
+done
 
-echo "=== GuiGraphicsExtractor (selected public methods) ==="
-javap -cp "$CP" -public net.minecraft.client.gui.GuiGraphicsExtractor 2>&1 | grep -E 'blit|text|fill|outline|mouse|Scissor|pose|sprite|centered|hover|Hovered|setTooltip' | cut -c1-250
+echo "=== RenderPipelines GUI fields (every location) ==="
+for c in net.minecraft.client.renderer.pipeline.RenderPipelines net.minecraft.client.renderer.RenderPipelines; do
+  echo "--- $c"
+  javap -cp "$CP" -public "$c" 2>&1 | grep -E 'GUI|class not found' | cut -c1-250
+done
 
-p net.minecraft.client.gui.screens.Screen -protected 'init\(|Screen\(|font|minecraft|clearWidgets|addRenderableWidget|addRenderableOnly|addWidget'
-p net.minecraft.client.gui.components.events.GuiEventListener -public 'mouse|key|isMouseOver'
-p net.minecraft.client.gui.components.events.AbstractContainerEventHandler -public 'mouse|key'
-p net.minecraft.client.gui.components.Renderable -public 'extract|render'
-p net.minecraft.client.MouseHandler -public 'xpos|ypos|getScaled|x\(|y\('
-p net.minecraft.client.Minecraft -public 'setScreen|execute|screen|mouseHandler|getSoundManager|isSameThread|runnable'
-p net.minecraft.client.sounds.SoundManager -public 'play\('
-p net.minecraft.client.resources.sounds.SimpleSoundInstance -public 'forUI'
-p com.mojang.blaze3d.platform.Window -public 'getGuiScaled|getWidth|getHeight'
-p net.minecraft.world.entity.LivingEntity -public 'getItemInHand|getMainHandItem|getOffhandItem'
-p net.minecraft.client.multiplayer.ClientPacketListener -public 'OpenBook|handleOpenBook'
+echo "=== Font text(...) and fill(...) on the extractor ==="
+javap -cp "$CP" -public net.minecraft.client.gui.GuiGraphicsExtractor 2>&1 | grep -E ' (text|fill)\(net.minecraft.client.gui.Font, java.lang.String|fill\(int' | cut -c1-250
+
+echo "=== Minecraft.setScreen* and SoundEvents page turn ==="
+javap -cp "$CP" -public net.minecraft.client.Minecraft 2>&1 | grep -E 'setScreen' | cut -c1-250
+javap -cp "$CP" -public net.minecraft.sounds.SoundEvents 2>&1 | grep -E 'BOOK_PAGE_TURN' | cut -c1-250
 exit 0
