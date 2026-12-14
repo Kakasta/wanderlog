@@ -5,13 +5,13 @@ Use a light resource pack or default textures, GUI scale 3, and 1920x1080.
 
 ## Screenshots (Modrinth gallery, in this order)
 
-1. **Cover (featured).** A player holding the open Quillfarer on a hill at sunset, book page showing 5 or 6 entries. Press F1 to hide the HUD, then open the book.
-2. **Crafting.** The crafting table with Book, Feather and Compass placed, result slot showing the glowing Quillfarer.
-3. **Biome entry.** Book open on a page with several biome lines (visit plains, forest, desert, swamp using `/tp` between them).
+1. **Cover (featured).** The parchment screen open over a world at sunset, a spread showing 8 to 10 entries with different icons. Press F1 first only if you want the HUD hidden behind it.
+2. **Crafting.** The crafting table with Book, Feather and Compass placed, result slot showing the green Quillfarer logbook (zoom on the slot).
+3. **Biome tab.** The screen with the green biome tab selected, a page of biome lines (visit plains, forest, desert, swamp using `/tp` between them).
 4. **Death entry.** Book open on a page with a death line (`died (fell from a high place) at x, y, z in the Overworld`).
 5. **Boss and advancement.** Book open on a page with a boss line and an advancement line.
-6. **Lectern.** The Quillfarer on a lectern in a small library room.
-7. **Dedicated server.** A vanilla client (no mod) connected to a server that runs Quillfarer, tab list visible, book in hand.
+6. **Item in hand and in the hotbar.** A close-up of the new item texture in the hotbar and in first person.
+7. **Dedicated server.** A client connected to a dedicated server that runs Quillfarer, tab list visible, the logbook in hand.
 8. **Config.** `config/quillfarer.json` open in a text editor next to the game window.
 
 ## GIFs
