@@ -2,7 +2,12 @@ name: build
 
 on:
   push:
+    branches: ["**"]
+    tags: ["v*"]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -53,20 +58,21 @@ jobs:
             !build/libs/*-sources.jar
           if-no-files-found: error
 
-      - name: Smoke test - headless dedicated server (26.4 only)
-        if: matrix.mc == '26.4'
-        continue-on-error: true
+      - name: Smoke test - headless dedicated server
         run: |
           mkdir -p run && echo "eula=true" > run/eula.txt
           printf 'online-mode=false\nserver-port=25599\n' > run/server.properties
-          ( sleep 100; echo "stop" ) | timeout 240 gradle runServer $GRADLE_ARGS --console=plain 2>&1 | tee smoke.log || true
+          ( sleep 90; echo "stop" ) | timeout 240 gradle runServer $GRADLE_ARGS --console=plain 2>&1 | tee smoke.log || true
           echo "--- result ---"
           grep -E "Wanderlog loaded|Done \(|Couldn't parse|wanderlog.*(ERROR|Exception)|Failed to load recipe" smoke.log || true
+          grep -q "Wanderlog loaded" smoke.log || { echo "mod did not load"; exit 1; }
+          grep -q "Done (" smoke.log || { echo "server did not finish starting"; exit 1; }
+          if grep -E "Couldn't parse data file wanderlog|Failed to load recipe|wanderlog.*Exception" smoke.log; then echo "mod data or code error"; exit 1; fi
 
       - uses: actions/upload-artifact@v4
-        if: always() && matrix.mc == '26.4'
+        if: always()
         with:
-          name: smoke-log
+          name: smoke-log-${{ matrix.mc }}
           path: smoke.log
           if-no-files-found: ignore
 
@@ -76,3 +82,24 @@ jobs:
           name: inspect
           path: inspect.txt
           if-no-files-found: warn
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wanderlog-*
+          merge-multiple: true
+          path: jars
+      - name: Create the pre-release with every jar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l jars
+          gh release create "${GITHUB_REF_NAME}" jars/*.jar \
+            --title "Wanderlog ${GITHUB_REF_NAME}" \
+            --notes-file CHANGELOG.md \
+            --prerelease
