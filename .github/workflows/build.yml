@@ -1,0 +1,57 @@
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mc: ["26.4", "26.3", "26.2", "26.1.2"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.8.0"
+
+      - name: Resolve Fabric versions for this Minecraft version
+        run: |
+          set -euo pipefail
+          MC="${{ matrix.mc }}"
+          LOADER=$(curl -fsSL https://meta.fabricmc.net/v2/versions/loader | jq -r '[.[]|select(.stable)][0].version')
+          API=$(curl -fsSL https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml \
+            | grep -o "<version>[^<]*+${MC}</version>" | sed 's/<[^>]*>//g' | sort -V | tail -1)
+          if [ -z "$API" ]; then echo "No Fabric API found for $MC"; exit 1; fi
+          echo "MC=$MC loader=$LOADER fabric-api=$API"
+          echo "GRADLE_ARGS=-Pminecraft_version=$MC -Pminecraft_dep=$MC -Ploader_version=$LOADER -Pfabric_api_version=$API" >> "$GITHUB_ENV"
+
+      - name: Build and test
+        run: gradle build $GRADLE_ARGS --stacktrace
+
+      - name: Inspect game API (26.4 only)
+        if: matrix.mc == '26.4'
+        run: bash .github/inspect.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wanderlog-${{ matrix.mc }}
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.mc == '26.4'
+        with:
+          name: inspect
+          path: inspect.txt
+          if-no-files-found: warn

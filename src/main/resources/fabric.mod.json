@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "wanderlog",
+	"version": "${version}",
+	"name": "Wanderlog",
+	"description": "A craftable journal that writes the story of your world: biomes, structures, bosses and deaths.",
+	"authors": ["kakasta"],
+	"contact": {
+		"homepage": "https://github.com/kakasta/wanderlog",
+		"sources": "https://github.com/kakasta/wanderlog",
+		"issues": "https://github.com/kakasta/wanderlog/issues"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["net.wanderlog.WanderlogMod"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${minecraft_dep}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
