@@ -11,9 +11,11 @@
 		"issues": "https://github.com/kakasta/wanderlog/issues"
 	},
 	"license": "MIT",
+	"icon": "assets/quillfarer/icon.png",
 	"environment": "*",
 	"entrypoints": {
-		"main": ["net.quillfarer.QuillfarerMod"]
+		"main": ["net.quillfarer.QuillfarerMod"],
+		"client": ["net.quillfarer.client.QuillfarerClient"]
 	},
 	"depends": {
 		"fabricloader": ">=0.20.1",

@@ -16,6 +16,9 @@ repositories {
 // Game API differences between Minecraft versions live in src/compat/<variant>/java (new = 26.4, mid = 26.3, old = 26.1 and 26.2).
 sourceSets.main.java.srcDir "src/compat/${project.compat_variant}/java"
 
+// Client GUI API differences live in src/clientcompat/<variant>/java (modern = 26.4, mid = 26.3 and 26.2, legacy = 26.1.2).
+sourceSets.main.java.srcDir "src/clientcompat/${project.client_variant}/java"
+
 loom {
 	mods {
 		"quillfarer" {

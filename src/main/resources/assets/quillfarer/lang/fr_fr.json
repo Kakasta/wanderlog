@@ -27,5 +27,15 @@
 	"cause.freeze": "mort de froid",
 	"cause.fallingblock": "écrasé par un bloc",
 	"cause.generic": "mort",
-	"cause.unknown": "mort mystérieuse"
+	"cause.unknown": "mort mystérieuse",
+	"quillfarer.item.name": "Carnet Quillfarer",
+	"quillfarer.ui.title": "Carnet de route",
+	"quillfarer.ui.empty": "Rien d'écrit ici pour l'instant. Pars explorer !",
+	"quillfarer.ui.filter.all": "Toutes les entrées",
+	"quillfarer.ui.filter.biome": "Biomes",
+	"quillfarer.ui.filter.structure": "Structures",
+	"quillfarer.ui.filter.advancement": "Succès",
+	"quillfarer.ui.filter.boss": "Boss",
+	"quillfarer.ui.filter.death": "Morts",
+	"quillfarer.ui.filter.milestone": "Étapes"
 }

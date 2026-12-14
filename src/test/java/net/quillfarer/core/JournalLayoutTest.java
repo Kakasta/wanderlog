@@ -80,7 +80,6 @@ class JournalLayoutTest {
 	@Test
 	void anEntryThatFitsOnAFreshPageIsNotSplit() {
 		// page holds 10 lines (90px / 9). First entry: label + 6 lines + gap = 7 lines + gap, second needs 5 lines: moves whole.
-		JournalEntry a = entry("Day 1: " + "aaaa ".repeat(6).trim().replace(" ", "\n").replace("\n", " ") );
 		List<JournalEntry> entries = List.of(
 				entry("Day 1: " + String.join(" ", java.util.Collections.nCopies(6, "x".repeat(28)))),
 				entry("Day 2: " + String.join(" ", java.util.Collections.nCopies(4, "y".repeat(28)))));

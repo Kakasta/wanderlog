@@ -149,12 +149,12 @@ def make_gui():
         wd.polygon([tip, l, r], fill=(112, 82, 52, 46))
     # header rule with a diamond, on both pages
     for pageX in (mid // 2, mid + mid // 2):
-        y = 30 * S
-        x0, x1 = (pageX - 56) * S, (pageX + 56) * S
+        y = 22 * S
+        x0, x1 = (pageX - 59) * S, (pageX + 59) * S
         wd.line((x0, y, pageX * S - 6 * S, y), fill=(120, 86, 52, 150), width=S // 2)
         wd.line((pageX * S + 6 * S, y, x1, y), fill=(120, 86, 52, 150), width=S // 2)
         wd.polygon([(pageX * S, y - 3 * S), (pageX * S + 3 * S, y), (pageX * S, y + 3 * S), (pageX * S - 3 * S, y)], fill=(150, 104, 50, 210))
-        yb = (ph - 22) * S
+        yb = (ph - 20) * S
         wd.line(((pageX - 22) * S, yb, (pageX + 22) * S, yb), fill=(120, 86, 52, 90), width=S // 2)
     wm = wm.resize((pw, ph), Image.LANCZOS)
     pg.alpha_composite(wm)

@@ -27,5 +27,15 @@
 	"cause.freeze": "froze to death",
 	"cause.fallingblock": "crushed by a falling block",
 	"cause.generic": "died",
-	"cause.unknown": "died mysteriously"
+	"cause.unknown": "died mysteriously",
+	"quillfarer.item.name": "Quillfarer Logbook",
+	"quillfarer.ui.title": "Logbook",
+	"quillfarer.ui.empty": "Nothing written here yet. Go and explore!",
+	"quillfarer.ui.filter.all": "All entries",
+	"quillfarer.ui.filter.biome": "Biomes",
+	"quillfarer.ui.filter.structure": "Structures",
+	"quillfarer.ui.filter.advancement": "Advancements",
+	"quillfarer.ui.filter.boss": "Bosses",
+	"quillfarer.ui.filter.death": "Deaths",
+	"quillfarer.ui.filter.milestone": "Milestones"
 }
