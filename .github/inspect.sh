@@ -109,8 +109,8 @@ filtered net.minecraft.nbt.CompoundTag 'putString|getString|putBoolean|getString
 filtered net.minecraft.server.MinecraftServer 'getAdvancements|getWorldData'
 filtered net.minecraft.server.ServerAdvancementManager 'public'
 filtered net.minecraft.commands.CommandSourceStack 'getPlayerOrException|sendSuccess|sendFailure|getServer|getPlayer'
-filtered net.minecraft.core.Registry 'getKey|get\\('
-filtered net.minecraft.core.RegistryAccess 'lookupOrThrow|lookup\\('
+filtered net.minecraft.core.Registry 'getKey'
+filtered net.minecraft.core.RegistryAccess 'lookupOrThrow'
 filtered net.minecraft.advancements.AdvancementType 'TASK|GOAL|CHALLENGE'
 show 'net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents$AllowDeath'
 exit 0

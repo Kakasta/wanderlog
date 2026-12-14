@@ -1,6 +1,7 @@
 package net.wanderlog.game;
 
 import java.util.Locale;
+import java.util.Set;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.advancements.AdvancementHolder;
@@ -8,12 +9,12 @@ import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -33,6 +34,7 @@ public final class WanderlogEvents {
 	private static final int SCAN_INTERVAL_TICKS = 40;
 	private static final long TICKS_PER_DAY = 24000L;
 	private static final int MILESTONE_EVERY_DAYS = 100;
+	private static final Set<String> BOSSES = Set.of("ender_dragon", "wither", "warden", "elder_guardian");
 	private static int tickCounter;
 
 	private WanderlogEvents() {
@@ -153,9 +155,8 @@ public final class WanderlogEvents {
 		if (entity instanceof ServerPlayer) {
 			return;
 		}
-		EntityType<?> type = entity.getType();
-		boolean boss = type == EntityType.ENDER_DRAGON || type == EntityType.WITHER
-				|| type == EntityType.WARDEN || type == EntityType.ELDER_GUARDIAN;
+		String typeId = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath();
+		boolean boss = BOSSES.contains(typeId);
 		if (!boss || !(entity.getKillCredit() instanceof ServerPlayer player)) {
 			return;
 		}
