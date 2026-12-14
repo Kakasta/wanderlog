@@ -1,9 +1,9 @@
-# Modrinth page for Wanderlog
+# Modrinth page for Quillfarer
 
 ## Fields
 
-- **Name:** Wanderlog
-- **Slug:** wanderlog
+- **Name:** Quillfarer
+- **Slug:** quillfarer
 - **Summary (max 256 characters):** A craftable journal that writes the story of your world: biomes, structures, bosses and deaths, in a vanilla book. Server-side only, no client install needed.
 - **Categories:** Adventure, Utility
 - **Environment:** Client: optional. Server: required.
@@ -13,7 +13,7 @@
 
 ## Description (paste below)
 
-Wanderlog is a journal that writes itself.
+Quillfarer is a journal that writes itself.
 
 Craft it, keep it in your inventory, and it records the story of your world: the first time you step into each biome, the structures you find, your big advancements, the bosses you defeat and every death, with coordinates, dimension and cause. The result is a normal written book you can read, share or put on a lectern.
 
@@ -34,9 +34,9 @@ Book + Feather + Compass (shapeless).
 
 ### Made for servers
 
-- No per-tick work: one light check every 2 seconds, only for players carrying a Wanderlog
-- `config/wanderlog.json`: language (en_us or fr_fr), page limit, switch any category off
-- `/wanderlog export` writes the whole journal to a text file
+- No per-tick work: one light check every 2 seconds, only for players carrying a Quillfarer
+- `config/quillfarer.json`: language (en_us or fr_fr), page limit, switch any category off
+- `/quillfarer export` writes the whole journal to a text file
 - No client code, no mixins
 
 ### Good to know

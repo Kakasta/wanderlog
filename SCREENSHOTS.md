@@ -5,14 +5,14 @@ Use a light resource pack or default textures, GUI scale 3, and 1920x1080.
 
 ## Screenshots (Modrinth gallery, in this order)
 
-1. **Cover (featured).** A player holding the open Wanderlog on a hill at sunset, book page showing 5 or 6 entries. Press F1 to hide the HUD, then open the book.
-2. **Crafting.** The crafting table with Book, Feather and Compass placed, result slot showing the glowing Wanderlog.
+1. **Cover (featured).** A player holding the open Quillfarer on a hill at sunset, book page showing 5 or 6 entries. Press F1 to hide the HUD, then open the book.
+2. **Crafting.** The crafting table with Book, Feather and Compass placed, result slot showing the glowing Quillfarer.
 3. **Biome entry.** Book open on a page with several biome lines (visit plains, forest, desert, swamp using `/tp` between them).
 4. **Death entry.** Book open on a page with a death line (`died (fell from a high place) at x, y, z in the Overworld`).
 5. **Boss and advancement.** Book open on a page with a boss line and an advancement line.
-6. **Lectern.** The Wanderlog on a lectern in a small library room.
-7. **Dedicated server.** A vanilla client (no mod) connected to a server that runs Wanderlog, tab list visible, book in hand.
-8. **Config.** `config/wanderlog.json` open in a text editor next to the game window.
+6. **Lectern.** The Quillfarer on a lectern in a small library room.
+7. **Dedicated server.** A vanilla client (no mod) connected to a server that runs Quillfarer, tab list visible, book in hand.
+8. **Config.** `config/quillfarer.json` open in a text editor next to the game window.
 
 ## GIFs
 

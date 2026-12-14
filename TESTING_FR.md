@@ -7,14 +7,14 @@
 1. Installe l'application **Modrinth App** (modrinth.com/app). Elle gère Fabric, Fabric API et Java toute seule.
 2. Crée une instance : Minecraft **26.4**, loader **Fabric**.
 3. Dans l'instance, ajoute **Fabric API** (bouton « Ajouter du contenu »).
-4. Télécharge le jar `wanderlog-26.4` depuis GitHub (onglet Actions, ou Releases quand il existe), dézippe-le, puis glisse le .jar dans le dossier des mods de l'instance (« Ouvrir le dossier » dans l'application).
+4. Télécharge le jar `quillfarer-26.4` depuis GitHub (onglet Actions, ou Releases quand il existe), dézippe-le, puis glisse le .jar dans le dossier des mods de l'instance (« Ouvrir le dossier » dans l'application).
 5. Lance l'instance. Si le jeu plante au démarrage, essaie dans les options vidéo de passer l'API graphique sur OpenGL si le choix existe, et dis-moi le message d'erreur.
 
 ## Tests en jeu (monde créatif, triche activée)
 
 | # | Ce que tu fais | Ce que tu dois voir |
 |---|----------------|---------------------|
-| 1 | `/give @s book`, `/give @s feather`, `/give @s compass`, puis craft sans forme : livre + plume + boussole | Un livre qui brille, nommé « Wanderlog » |
+| 1 | `/give @s book`, `/give @s feather`, `/give @s compass`, puis craft sans forme : livre + plume + boussole | Un livre qui brille, nommé « Quillfarer » |
 | 2 | Garde-le dans l'inventaire, attends 3 secondes, ouvre-le (clic droit) | Une ligne « first steps in the … » avec le biome où tu es |
 | 3 | `/execute in minecraft:the_nether run tp @s 0 100 0`, attends 3 secondes, rouvre le livre | Une nouvelle ligne pour un biome du Nether |
 | 4 | `/kill @s`, réapparais, récupère le livre tombé au sol, ouvre-le | Une ligne « died (…) at x, y, z in … » |
@@ -22,8 +22,8 @@
 | 6 | `/locate structure village`, téléporte-toi dedans, attends 3 secondes | Une ligne « found … » pour la structure |
 | 7 | `/advancement grant @s only minecraft:adventure/adventuring_time` | Une ligne « achieved … » dans les 3 secondes |
 | 8 | `/summon minecraft:elder_guardian ~ ~ ~ {Health:1f}` puis frappe-le en survie | Une ligne « defeated … » |
-| 9 | `/wanderlog export` | Un message avec le chemin du fichier, et le fichier .txt existe dans le dossier de l'instance |
-| 10 | Dans `config/wanderlog.json` mets `"language": "fr_fr"`, redémarre, refais l'étape 4 | La ligne est en français |
+| 9 | `/quillfarer export` | Un message avec le chemin du fichier, et le fichier .txt existe dans le dossier de l'instance |
+| 10 | Dans `config/quillfarer.json` mets `"language": "fr_fr"`, redémarre, refais l'étape 4 | La ligne est en français |
 
 ## Test serveur (le plus important pour Modrinth)
 

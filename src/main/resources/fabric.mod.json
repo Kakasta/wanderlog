@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "wanderlog",
+	"id": "quillfarer",
 	"version": "${version}",
-	"name": "Wanderlog",
+	"name": "Quillfarer",
 	"description": "A craftable journal that writes the story of your world: biomes, structures, bosses and deaths.",
 	"authors": ["kakasta"],
 	"contact": {
@@ -13,7 +13,7 @@
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
-		"main": ["net.wanderlog.WanderlogMod"]
+		"main": ["net.quillfarer.QuillfarerMod"]
 	},
 	"depends": {
 		"fabricloader": ">=0.20.1",

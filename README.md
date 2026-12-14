@@ -1,12 +1,12 @@
-# Wanderlog
+# Quillfarer
 
 A craftable journal that writes the story of your Minecraft world while you play.
 
-Carry a **Wanderlog** and it records the first time you set foot in each biome, the structures you find,
+Carry a **Quillfarer** and it records the first time you set foot in each biome, the structures you find,
 your big advancements, the bosses you defeat, every death (with coordinates, dimension and cause) and
 day milestones. The result is a normal vanilla written book: read it, give it to a friend, put it on a lectern.
 
-**Server-side only.** Players do not need to install anything to join a server that runs Wanderlog.
+**Server-side only.** Players do not need to install anything to join a server that runs Quillfarer.
 It also works in single player (the mod is then needed on your own game, as for any Fabric mod).
 
 > Status: beta. The jars build and the mod loads on a dedicated server for every supported version (checked in CI).
@@ -25,8 +25,8 @@ Requires Fabric Loader 0.20.1 or newer, Fabric API, and Java 25.
 
 ## Crafting
 
-Shapeless recipe: **Book + Feather + Compass** gives one Wanderlog.
-Keep it anywhere in your inventory (hotbar, backpack slots, off hand). Only the first Wanderlog found is written to.
+Shapeless recipe: **Book + Feather + Compass** gives one Quillfarer.
+Keep it anywhere in your inventory (hotbar, backpack slots, off hand). Only the first Quillfarer found is written to.
 
 ## What gets written
 
@@ -41,16 +41,16 @@ Keep it anywhere in your inventory (hotbar, backpack slots, off hand). Only the 
 
 Advancements you already had when you craft the book are remembered silently and are not written.
 The journal lives inside the item, so it travels with the book. When a book is full (100 pages) it shows the newest volume;
-use `/wanderlog export` to get everything.
+use `/quillfarer export` to get everything.
 
 ## Commands
 
-`/wanderlog export` writes the full journal of the Wanderlog you carry to `wanderlog/<name>-<date>.txt` in the server (or game) folder.
+`/quillfarer export` writes the full journal of the Quillfarer you carry to `quillfarer/<name>-<date>.txt` in the server (or game) folder.
 Everyone can use it.
 
 ## Configuration
 
-`config/wanderlog.json` is created on first launch:
+`config/quillfarer.json` is created on first launch:
 
 ```json
 {
@@ -68,7 +68,7 @@ A missing or broken file falls back to the defaults.
 
 ## Performance
 
-No work is done every tick for most players. Every 2 seconds, only players carrying a Wanderlog get one light check
+No work is done every tick for most players. Every 2 seconds, only players carrying a Quillfarer get one light check
 (biome, structure, advancements). Deaths and boss kills use events.
 
 ## Known limitations
