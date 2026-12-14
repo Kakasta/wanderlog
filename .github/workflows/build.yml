@@ -38,7 +38,7 @@ jobs:
         run: gradle build $GRADLE_ARGS --stacktrace
 
       - name: Inspect game API (26.4 only)
-        if: matrix.mc == '26.4'
+        if: always() && matrix.mc == '26.4'
         run: bash .github/inspect.sh
 
       - uses: actions/upload-artifact@v4
@@ -49,8 +49,25 @@ jobs:
             !build/libs/*-sources.jar
           if-no-files-found: error
 
-      - uses: actions/upload-artifact@v4
+      - name: Smoke test - headless dedicated server (26.4 only)
         if: matrix.mc == '26.4'
+        continue-on-error: true
+        run: |
+          mkdir -p run && echo "eula=true" > run/eula.txt
+          printf 'online-mode=false\nserver-port=25599\n' > run/server.properties
+          ( sleep 100; echo "stop" ) | timeout 240 gradle runServer $GRADLE_ARGS --console=plain 2>&1 | tee smoke.log || true
+          echo "--- result ---"
+          grep -E "Wanderlog loaded|Done \(|Couldn't parse|wanderlog.*(ERROR|Exception)|Failed to load recipe" smoke.log || true
+
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.mc == '26.4'
+        with:
+          name: smoke-log
+          path: smoke.log
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.mc == '26.4'
         with:
           name: inspect
           path: inspect.txt

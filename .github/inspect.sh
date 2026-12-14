@@ -103,3 +103,14 @@ done
 echo "=== ServerPlayer: methods that matter ===" | tee -a "$OUT"
 javap -cp "$CP" -public net.minecraft.server.level.ServerPlayer 2>&1 \
   | grep -E 'die|getAdvancements|getStats|displayClientMessage|sendSystemMessage|getInventory|getName\(|level\(\)|blockPosition|serverLevel' | tee -a "$OUT"
+
+echo "##### ROUND 3 #####" | tee -a "$OUT"
+filtered net.minecraft.nbt.CompoundTag 'putString|getString|putBoolean|getStringOr|contains'
+filtered net.minecraft.server.MinecraftServer 'getAdvancements|getWorldData'
+filtered net.minecraft.server.ServerAdvancementManager 'public'
+filtered net.minecraft.commands.CommandSourceStack 'getPlayerOrException|sendSuccess|sendFailure|getServer|getPlayer'
+filtered net.minecraft.core.Registry 'getKey|get\\('
+filtered net.minecraft.core.RegistryAccess 'lookupOrThrow|lookup\\('
+filtered net.minecraft.advancements.AdvancementType 'TASK|GOAL|CHALLENGE'
+show 'net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents$AllowDeath'
+exit 0

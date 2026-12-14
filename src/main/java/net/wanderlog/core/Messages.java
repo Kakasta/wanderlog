@@ -26,6 +26,12 @@ public final class Messages {
 		return false;
 	}
 
+	/** True when {@code key} exists in the given language (falling back to en_us for unknown languages). */
+	public static boolean has(String language, String key) {
+		String lang = supports(language) ? language : WanderlogConfig.DEFAULT_LANGUAGE;
+		return table(lang).containsKey(key);
+	}
+
 	/** Formats the message {@code key} with {@link String#format}; unknown language falls back to en_us. */
 	public static String format(String language, String key, Object... args) {
 		String lang = supports(language) ? language : WanderlogConfig.DEFAULT_LANGUAGE;

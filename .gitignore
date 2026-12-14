@@ -5,3 +5,5 @@ run/
 *.iml
 out/
 inspect.txt
+smoke.log
+fabric_classes.txt
