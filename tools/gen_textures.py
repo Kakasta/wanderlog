@@ -202,7 +202,7 @@ def make_icon():
     icon.render("src/main/resources/assets/quillfarer/icon.png")
 
 if __name__ == "__main__":
-    make_item()
+    # item sprite: textures/item/journal.png is hand-supplied artwork, so it is no longer regenerated here
     make_gui()
     make_icon()
     print("textures written")
