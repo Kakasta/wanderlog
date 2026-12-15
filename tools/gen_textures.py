@@ -3,8 +3,13 @@
 Run from the repository root:  python3 tools/gen_textures.py
 """
 import os
+import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import book_art as art
+import gen_icon as icon
 
 ASSETS = "src/main/resources/assets/quillfarer/textures"
 os.makedirs(f"{ASSETS}/item", exist_ok=True)
@@ -43,34 +48,7 @@ def put_icon(img, name, x, y, color):
 
 # ---------- 1. item texture 16x16 ----------
 def make_item():
-    P = {
-        "o": (24, 34, 31), "d": (30, 66, 56), "m": (46, 92, 78), "l": (72, 130, 108), "g": (236, 196, 96),
-        "G": (178, 132, 52), "p": (240, 229, 196), "q": (206, 190, 148), "r": (196, 54, 54), "R": (138, 34, 40),
-    }
-    art = [
-        "................",
-        "..oooooooooooo..",
-        ".oGlllllllllllo.",
-        ".ogmmmmmmmmmmgop",
-        ".odmmmmgmmmmmdop",
-        ".odmmmmgmmmmmdop",
-        ".odmmmgggmmmmdop",
-        ".odmmgggggmmmdop",
-        ".odmmmgggmmmmdop",
-        ".odmmmmgmmmmmdop",
-        ".odmmmmgmmmmmdop",
-        ".ogmmmmmmmmmmgop",
-        ".oGdddddddddddoq",
-        "..ooooooooooorRq",
-        "...qqqqqqqqqqrR.",
-        ".............rR.",
-    ]
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    px = img.load()
-    for y, row in enumerate(art):
-        for x, c in enumerate(row):
-            if c in P:
-                px[x, y] = P[c] + (255,)
+    img = art.item_sprite()
     img.save(f"{ASSETS}/item/journal.png")
     return img
 
@@ -219,27 +197,12 @@ def make_gui():
     sheet.save(f"{ASSETS}/gui/journal.png")
     return sheet
 
-# ---------- 3. mod icon ----------
-def make_icon(item):
-    size = 512
-    bg = np.zeros((size, size, 3), np.float32)
-    yy, xx = np.mgrid[0:size, 0:size]
-    t = (yy / size)
-    bg[..., 0] = 32 + 30 * t
-    bg[..., 1] = 74 + 34 * t
-    bg[..., 2] = 66 + 26 * t
-    bg += noise(size, size, 40, 5)[..., None]
-    img = Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8)).convert("RGBA")
-    big = item.resize((384, 384), Image.NEAREST)
-    shadow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    shadow.paste((0, 0, 0, 110), (64 + 14, 64 + 18), big.split()[3])
-    shadow = shadow.filter(ImageFilter.GaussianBlur(10))
-    img.alpha_composite(shadow)
-    img.alpha_composite(big, (64, 64))
-    img.convert("RGB").save("src/main/resources/assets/quillfarer/icon.png")
+# ---------- 3. mod icon (3D render, see gen_icon.py) ----------
+def make_icon():
+    icon.render("src/main/resources/assets/quillfarer/icon.png")
 
 if __name__ == "__main__":
-    item_img = make_item()
+    make_item()
     make_gui()
-    make_icon(item_img)
+    make_icon()
     print("textures written")
