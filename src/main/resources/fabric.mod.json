@@ -5,11 +5,6 @@
 	"name": "Quillfarer",
 	"description": "A craftable journal that writes the story of your world: biomes, structures, bosses and deaths.",
 	"authors": ["kakasta"],
-	"contact": {
-		"homepage": "https://github.com/kakasta/wanderlog",
-		"sources": "https://github.com/kakasta/wanderlog",
-		"issues": "https://github.com/kakasta/wanderlog/issues"
-	},
 	"license": "MIT",
 	"icon": "assets/quillfarer/icon.png",
 	"environment": "*",

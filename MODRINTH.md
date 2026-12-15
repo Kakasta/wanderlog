@@ -13,7 +13,7 @@ Everything below is meant to be pasted into the Modrinth "Create a project" and 
 | **Client side** | Required |
 | **Server side** | Required (install on both) |
 | **License** | MIT |
-| **Source / issues** | https://github.com/kakasta/wanderlog |
+| **Source / issues / wiki / Discord links** | leave empty (the repository is private) |
 | **Icon** | `src/main/resources/assets/quillfarer/icon.png` (512x512) |
 | **Creator** | Kakasta |
 
@@ -94,5 +94,5 @@ Command: `/quillfarer export` writes the whole journal to a text file.
 ## 📌 Good to know
 
 - Requires **Fabric API**
-- Beta: please report problems on the [issue tracker](https://github.com/kakasta/wanderlog/issues)
+- Beta: please report problems in the comments of this page
 - Made by **Kakasta**
