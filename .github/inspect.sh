@@ -16,6 +16,9 @@ javap -cp "$CP" -public net.minecraft.client.gui.screens.Screen 2>&1 | grep -iE 
 echo "=== MouseHandler: what onButton / onPress call ==="
 javap -cp "$CP" -p -c net.minecraft.client.MouseHandler 2>&1 | grep -E '^  [a-z].*\(|invoke.*(Screen|MouseButtonEvent|mouseClicked|mouseReleased|MouseButtonInfo)' | cut -c1-250
 
+echo "=== MouseHandler.onButton, how x and y are computed (lines up to MouseButtonEvent.<init>) ==="
+javap -cp "$CP" -p -c net.minecraft.client.MouseHandler 2>&1 | awk '/public void onButton\(/{f=1} f&&/MouseButtonEvent."<init>"/{print; exit} f' | grep -E 'invoke|getfield|dload|dmul|ddiv|i2d' | cut -c1-200
+
 echo "=== MouseButtonEvent / MouseButtonInfo ==="
 javap -cp "$CP" -public net.minecraft.client.input.MouseButtonEvent 2>&1 | cut -c1-250
 javap -cp "$CP" -public net.minecraft.client.input.MouseButtonInfo 2>&1 | cut -c1-250

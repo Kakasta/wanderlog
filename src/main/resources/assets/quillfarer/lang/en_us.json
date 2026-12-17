@@ -9,6 +9,7 @@
 	"entry.milestone": "Day %1$d: %1$d days survived in this world.",
 	"command.exported": "Journal exported to %1$s",
 	"command.no_journal": "Carry a Quillfarer first.",
+	"command.test": "Test journal added to your inventory (%1$d entries). Open it with a right-click.",
 	"dim.overworld": "the Overworld",
 	"dim.the_nether": "the Nether",
 	"dim.the_end": "the End",
@@ -37,5 +38,8 @@
 	"quillfarer.ui.filter.advancement": "Advancements",
 	"quillfarer.ui.filter.boss": "Bosses",
 	"quillfarer.ui.filter.death": "Deaths",
+	"quillfarer.ui.prev": "< Previous",
+	"quillfarer.ui.next": "Next >",
+	"quillfarer.ui.filter.button": "Filter: %s",
 	"quillfarer.ui.filter.milestone": "Milestones"
 }

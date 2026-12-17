@@ -109,6 +109,66 @@ public final class JournalView {
 		originY = Math.max(0, (screenHeight - BOOK_H) / 2);
 	}
 
+	public int left() {
+		return originX;
+	}
+
+	/** Top of the row of buttons under the book, kept on screen. */
+	public int buttonRowTop(int screenHeight, int buttonHeight) {
+		return Math.max(0, Math.min(originY + BOOK_H + 4, screenHeight - buttonHeight - 2));
+	}
+
+	public static int bookWidth() {
+		return BOOK_W;
+	}
+
+	public boolean canTurn(int direction) {
+		int target = spread + direction;
+		return target >= 0 && target <= lastSpread();
+	}
+
+	/** Jumps to the first (false) or the last (true) spread. Returns true when the view changed. */
+	public boolean jump(boolean last) {
+		int target = last ? lastSpread() : 0;
+		if (target == spread) {
+			return false;
+		}
+		spread = target;
+		return true;
+	}
+
+	/** Selects the filter at {@code index} (0 = all, then one per category). Returns true when it changed. */
+	public boolean selectFilter(int index) {
+		if (index < 0 || index >= FILTERS.length || index == filterIndex()) {
+			return false;
+		}
+		filter = FILTERS[index];
+		repaginate();
+		return true;
+	}
+
+	/** Next (+1) or previous (-1) filter, wrapping around. */
+	public boolean cycleFilter(int direction) {
+		return selectFilter(Math.floorMod(filterIndex() + direction, FILTERS.length));
+	}
+
+	/** "Biomes (4)": the name of the current filter and how many entries it shows. */
+	public String filterTitle() {
+		return i18n.apply("quillfarer.ui.filter." + FILTER_KEYS[filterIndex()]) + " (" + visibleCount + ")";
+	}
+
+	public int spreadCount() {
+		return lastSpread() + 1;
+	}
+
+	public int spreadIndex() {
+		return spread;
+	}
+
+	public int totalEntries() {
+		return entries.size();
+	}
+
 	/** Moves by whole spreads (two pages). Returns true when the view changed. */
 	public boolean turn(int direction) {
 		int target = Math.max(0, Math.min(lastSpread(), spread + direction));
@@ -123,12 +183,7 @@ public final class JournalView {
 	public boolean click(double mouseX, double mouseY) {
 		int tab = tabAt(mouseX, mouseY);
 		if (tab >= 0) {
-			if (tab == filterIndex()) {
-				return false;
-			}
-			filter = FILTERS[tab];
-			repaginate();
-			return true;
+			return selectFilter(tab);
 		}
 		if (spread > 0 && inside(mouseX, mouseY, originX + PREV_X, originY + ARROW_Y, ARROW_W, ARROW_H)) {
 			return turn(-1);
@@ -150,8 +205,7 @@ public final class JournalView {
 		painter.sheet(originX, originY, 0, 0, BOOK_W, BOOK_H);
 
 		centered(painter, i18n.apply("quillfarer.ui.title"), COLUMN_CENTER[0], HEADER_Y, HEADER);
-		String filterName = i18n.apply("quillfarer.ui.filter." + FILTER_KEYS[selected]);
-		centered(painter, filterName + " (" + visibleCount + ")", COLUMN_CENTER[1], HEADER_Y, HEADER);
+		centered(painter, filterTitle(), COLUMN_CENTER[1], HEADER_Y, HEADER);
 
 		if (pages.isEmpty()) {
 			int y = originY + TEXT_TOP;

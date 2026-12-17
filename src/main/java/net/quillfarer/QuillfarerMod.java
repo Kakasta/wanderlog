@@ -10,6 +10,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.quillfarer.core.QuillfarerConfig;
 import net.quillfarer.game.ExportCommand;
 import net.quillfarer.game.QuillfarerEvents;
+import net.quillfarer.game.TestCommand;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -28,6 +29,7 @@ public class QuillfarerMod implements ModInitializer {
 		config = loadConfig();
 		QuillfarerEvents.register();
 		CommandRegistrationCallback.EVENT.register(ExportCommand::register);
+		CommandRegistrationCallback.EVENT.register(TestCommand::register);
 		LOGGER.info("Quillfarer loaded (journal language: {})", config.language());
 	}
 

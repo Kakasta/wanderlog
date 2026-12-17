@@ -1,8 +1,10 @@
 package net.quillfarer.game;
 
 import java.util.List;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.network.Filterable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -20,6 +22,18 @@ public final class JournalBook {
 	static final String STATE_KEY = "quillfarer_state";
 
 	private JournalBook() {
+	}
+
+	/** A new, empty Quillfarer, identical to the result of the crafting recipe (see data/quillfarer/recipe). */
+	public static ItemStack create(QuillfarerConfig config, String authorName) {
+		ItemStack stack = new ItemStack(Items.WRITTEN_BOOK);
+		CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putString(MARKER_KEY, "1"));
+		stack.set(DataComponents.CUSTOM_NAME, Component.translatable("quillfarer.item.name")
+				.withStyle(style -> style.withItalic(false).withColor(ChatFormatting.GOLD)));
+		stack.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("quillfarer", "journal"));
+		stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
+		write(stack, new JournalState(), config, authorName);
+		return stack;
 	}
 
 	public static boolean isQuillfarer(ItemStack stack) {

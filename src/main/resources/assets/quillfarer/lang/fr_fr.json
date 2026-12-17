@@ -9,6 +9,7 @@
 	"entry.milestone": "Jour %1$d : %1$d jours de survie dans ce monde.",
 	"command.exported": "Journal exporté vers %1$s",
 	"command.no_journal": "Garde d'abord un Quillfarer sur toi.",
+	"command.test": "Carnet de test ajouté à ton inventaire (%1$d entrées). Ouvre-le avec un clic droit.",
 	"dim.overworld": "l'Overworld",
 	"dim.the_nether": "le Nether",
 	"dim.the_end": "l'End",
@@ -37,5 +38,8 @@
 	"quillfarer.ui.filter.advancement": "Succès",
 	"quillfarer.ui.filter.boss": "Boss",
 	"quillfarer.ui.filter.death": "Morts",
+	"quillfarer.ui.prev": "< Précédent",
+	"quillfarer.ui.next": "Suivant >",
+	"quillfarer.ui.filter.button": "Filtre : %s",
 	"quillfarer.ui.filter.milestone": "Étapes"
 }
