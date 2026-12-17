@@ -52,9 +52,9 @@ Keep the Quillfarer in your inventory and play. Right-click it to open the journ
 | Action | Control |
 |---|---|
 | Open the journal | Right-click with it in hand |
-| Next page | `→`, `D`, mouse wheel down or the right arrow |
-| Previous page | `←`, `A`, mouse wheel up or the left arrow |
-| Filter a category | Click a bookmark tab |
+| Turn the page | `< Previous` / `Next >` buttons under the book, arrows, `←` `→`, `A` `D`, `Page Up` `Page Down` or mouse wheel |
+| Jump to first / last page | `Home` / `End` |
+| Change category | Click a bookmark tab, the `Filter` button, or press `1` to `7` |
 | Close | `Esc` |
 
 ---
@@ -78,7 +78,10 @@ Keep the Quillfarer in your inventory and play. Right-click it to open the journ
 - page limit
 - switch any category on or off
 
-Command: `/quillfarer export` writes the whole journal to a text file.
+Commands:
+
+- `/quillfarer export` writes the whole journal to a text file
+- `/quillfarer test` (or `/qtest`) gives you a new logbook filled with sample entries, handy for trying the screen
 
 ---
 

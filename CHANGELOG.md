@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0-beta.3
+
+### Added
+- Real buttons under the book: `< Previous`, a `Filter` button that cycles through the categories, and `Next >`. They are greyed out when there is nowhere to go.
+- Keyboard shortcuts: `1` to `7` pick a category, `Home` and `End` jump to the first and last spread, `Page Up` and `Page Down` turn pages.
+- `/quillfarer test` (short form `/qtest`): gives you a new logbook filled with 35 sample entries of every category, so the screen can be tried and photographed right away. The journal you already carry is left untouched.
+
+### Changed
+- The first click on the journal screen is written to `logs/latest.log`, which helps to diagnose input problems.
+
 ## 1.0.0-beta.2
 
 Quillfarer's first release on Modrinth.

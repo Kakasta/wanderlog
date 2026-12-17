@@ -49,6 +49,8 @@ use `/quillfarer export` to get everything.
 
 ## Commands
 
+`/quillfarer test` (or `/qtest`) gives you a new Quillfarer already filled with sample entries of every category, to try the screen or take screenshots; the journal you carry is not touched.
+
 `/quillfarer export` writes the full journal of the Quillfarer you carry to `quillfarer/<name>-<date>.txt` in the server (or game) folder.
 Everyone can use it.
 
