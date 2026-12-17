@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-beta.4
+
+### Fixed
+- Clicking the bookmark tabs and the small page arrows drawn on the book did nothing, although hovering them worked. Clicks now use the same mouse position as the hover, and the mouse button is no longer tested for the book art.
+
+### Changed
+- The first eight clicks on the journal screen are written to `logs/latest.log`.
+
 ## 1.0.0-beta.3
 
 ### Added

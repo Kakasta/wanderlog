@@ -28,7 +28,9 @@ public final class JournalScreen extends Screen {
 	private Button previous;
 	private Button next;
 	private Button filter;
-	private boolean clickLogged;
+	private int renderedMouseX = -1;
+	private int renderedMouseY = -1;
+	private int clicksLogged;
 
 	public JournalScreen(JournalView view) {
 		super(Component.translatable("quillfarer.ui.title"));
@@ -54,22 +56,25 @@ public final class JournalScreen extends Screen {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		super.extractRenderState(graphics);
-		view.render(new GuiPainter(graphics, this.font), graphics.mouseX(), graphics.mouseY());
+		renderedMouseX = graphics.mouseX();
+		renderedMouseY = graphics.mouseY();
+		view.render(new GuiPainter(graphics, this.font), renderedMouseX, renderedMouseY);
 	}
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (event.button() == 0) {
-			boolean handled = view.click(event.x(), event.y());
-			if (!clickLogged) {
-				clickLogged = true;
-				QuillfarerMod.LOGGER.info("Quillfarer screen: first click at ({}, {}), used by the book art: {}",
-						event.x(), event.y(), handled);
-			}
-			if (handled) {
-				changed(true);
-				return true;
-			}
+		// The click is matched against the position the renderer drew the hover with (known to be right) as well as
+		// against the event position, and the mouse button is not tested: vanilla widgets below do their own check.
+		boolean byHover = view.click(renderedMouseX, renderedMouseY);
+		boolean byEvent = !byHover && view.click(event.x(), event.y());
+		if (clicksLogged < 8) {
+			clicksLogged++;
+			QuillfarerMod.LOGGER.info("Quillfarer screen click: button={} event=({}, {}) hover=({}, {}) used by the book art: hover={} event={}",
+					event.button(), event.x(), event.y(), renderedMouseX, renderedMouseY, byHover, byEvent);
+		}
+		if (byHover || byEvent) {
+			changed(true);
+			return true;
 		}
 		return super.mouseClicked(event, doubleClick);
 	}
