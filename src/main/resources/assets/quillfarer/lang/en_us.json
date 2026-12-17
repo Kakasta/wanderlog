@@ -10,6 +10,7 @@
 	"command.exported": "Journal exported to %1$s",
 	"command.no_journal": "Carry a Quillfarer first.",
 	"command.test": "Test journal added to your inventory (%1$d entries). Open it with a right-click.",
+	"command.test_full": "Your inventory is full. Free a slot and try again.",
 	"dim.overworld": "the Overworld",
 	"dim.the_nether": "the Nether",
 	"dim.the_end": "the End",

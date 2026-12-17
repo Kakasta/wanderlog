@@ -43,7 +43,8 @@ public final class TestCommand {
 		ItemStack book = JournalBook.create(config, author);
 		JournalBook.write(book, state, config, author);
 		if (!player.getInventory().add(book)) {
-			player.drop(book, false);
+			source.sendFailure(Component.literal(Messages.format(config.language(), "command.test_full")));
+			return 0;
 		}
 		int count = state.entries().size();
 		source.sendSuccess(() -> Component.literal(Messages.format(config.language(), "command.test", count)), false);
