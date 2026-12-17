@@ -39,8 +39,5 @@
 	"quillfarer.ui.filter.advancement": "Succès",
 	"quillfarer.ui.filter.boss": "Boss",
 	"quillfarer.ui.filter.death": "Morts",
-	"quillfarer.ui.prev": "< Précédent",
-	"quillfarer.ui.next": "Suivant >",
-	"quillfarer.ui.filter.button": "Filtre : %s",
 	"quillfarer.ui.filter.milestone": "Étapes"
 }

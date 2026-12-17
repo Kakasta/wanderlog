@@ -52,9 +52,9 @@ Keep the Quillfarer in your inventory and play. Right-click it to open the journ
 | Action | Control |
 |---|---|
 | Open the journal | Right-click with it in hand |
-| Turn the page | `< Previous` / `Next >` buttons under the book, arrows, `←` `→`, `A` `D`, `Page Up` `Page Down` or mouse wheel |
+| Turn the page | Little arrows at the bottom of the book, `←` `→`, `A` `D`, `Page Up` `Page Down` or mouse wheel |
 | Jump to first / last page | `Home` / `End` |
-| Change category | Click a bookmark tab, the `Filter` button, or press `1` to `7` |
+| Change category | Click a bookmark tab, or press `1` to `7` |
 | Close | `Esc` |
 
 ---

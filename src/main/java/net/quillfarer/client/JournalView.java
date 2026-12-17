@@ -109,19 +109,6 @@ public final class JournalView {
 		originY = Math.max(0, (screenHeight - BOOK_H) / 2);
 	}
 
-	public int left() {
-		return originX;
-	}
-
-	/** Top of the row of buttons under the book, kept on screen. */
-	public int buttonRowTop(int screenHeight, int buttonHeight) {
-		return Math.max(0, Math.min(originY + BOOK_H + 4, screenHeight - buttonHeight - 2));
-	}
-
-	public static int bookWidth() {
-		return BOOK_W;
-	}
-
 	public boolean canTurn(int direction) {
 		int target = spread + direction;
 		return target >= 0 && target <= lastSpread();
